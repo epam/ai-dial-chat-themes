@@ -58,8 +58,8 @@ The never-published 1.0.0 draft is retained byte-for-byte under `preview-history
 
 The 1.5.1 candidate now contains the two native bounds nulls. Existing shapes,
 poses and animation keys are unchanged. The inventory records 35 layers and
-145,363 bytes per variant. Published 1.2.0–1.4.0 resources remain unchanged.
+145,363 bytes per variant. The published 1.4.0 resources remain unchanged.
 Chat filters safe controls before pair ranking and validates contact placement
 against this envelope; a phone's edge button may use drawn snow instead.
 
-The never-published 1.5.0 preview was replaced by 1.5.1 after local browsers cached its original immutable manifest. Even local preview edits now require a new version once consumed. The new manifest URL avoids stale asset IDs; catalog and delivery revisions alone do not invalidate a cached immutable manifest. Published 1.2.0–1.4.0 are retained unchanged.
+The never-published 1.5.0 preview was replaced by 1.5.1 after local browsers cached its original immutable manifest. Even local preview edits now require a new version once consumed. The new manifest URL avoids stale asset IDs; catalog and delivery revisions alone do not invalidate a cached immutable manifest. Published 1.4.0 is retained unchanged; 1.2.0 and 1.3.0 were retired on 2026-12-07.

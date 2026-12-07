@@ -2119,13 +2119,7 @@ const checkIndex = () => {
       continue;
     }
     const versions = readdirSync(packDirectory);
-    /* Preserve the published 1.2–1.4 assets while adding Snow Circus. This
-       exact set is the only four-version exception; retire it separately
-       after the 30-day index retention window permits removal. */
-    const retainedNewYearRelease = packId === 'new-year-default' &&
-      versions.length === 4 &&
-      ['1.2.0', '1.3.0', '1.4.0', '1.5.1'].every(version => versions.includes(version));
-    if (versions.length > MAX_VERSIONS_PER_PACK && !retainedNewYearRelease)
+    if (versions.length > MAX_VERSIONS_PER_PACK)
       error(
         rel(packDirectory),
         `holds ${versions.length} versions; keep at most ${MAX_VERSIONS_PER_PACK} (see README "Retention")`,
