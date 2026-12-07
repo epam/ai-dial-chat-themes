@@ -271,8 +271,6 @@ Packs live under [static/celebrations](./static/celebrations) and never in `conf
 static/celebrations/
 ├── index.json                         # mutable: every published version and the default per event
 ├── new-year-default/
-│   ├── 1.2.0/                         # retained immutable version
-│   ├── 1.3.0/                         # retained immutable version
 │   ├── 1.4.0/                         # previous version, kept for rollback
 │   └── 1.5.1/
 │       ├── manifest.json              # scenes, timing, variants and the declared assets
@@ -328,9 +326,10 @@ the authored source; publication does not generate them from Chat components.
 
 ### Santa History Delivery
 
-New Year `1.3.0` adds the 27-second `santa-history-delivery` scene to the ordinary
-`new-year` event. The three existing scenes, their labels and their assets are
-preserved from `1.2.0`. Santa descends along conversation history, delivers gifts
+New Year `1.3.0` added the 27-second `santa-history-delivery` scene to the ordinary
+`new-year` event, preserving the three earlier scenes, their labels and their
+assets. `1.3.0` is retired; `1.4.0` and `1.5.1` carry the scene unchanged.
+Santa descends along conversation history, delivers gifts
 and leaves in a reindeer sleigh; collapsed or unavailable history uses a rope
 from above the viewport. Constrained layouts and reduced motion use the static
 poster. The native artwork is the accepted source from
@@ -403,9 +402,9 @@ reserved for that phrase.
 Use a Chat build with `interaction-composer-carry-v1` (introduced in
 [Chat PR #9973](https://github.com/epam/ai-dial-chat/pull/9973)). The capability
 is required only by the bear scene, so clients without it keep the other
-supported scenes. Removing the bears' allowlist entry disables only that scene.
-For a whole-pack rollback, select retained `new-year-default@1.3.0` and bump
-the catalog revision; the separate bears event is unaffected.
+supported scenes. Removing the bears' allowlist entry disables only that scene;
+it is the only way to drop them, because every retained version (`1.4.0`,
+`1.5.1`) includes them. The separate bears event is unaffected.
 
 ### Snow Circus in the New Year secret pool
 
@@ -443,8 +442,9 @@ node authoring/santa-history-delivery/check.mjs
 ```
 
 This stages a temporary catalog and runs the same publication checker without
-changing published assets or defaults. The complete variants and poster are
-published in `new-year-default@1.3.0`; the shorter studies remain authoring-only.
+changing published assets or defaults. The complete variants and poster were
+first published in `new-year-default@1.3.0` and are carried unchanged by `1.4.0`
+and `1.5.1`; the shorter studies remain authoring-only.
 See the authoring README for source identities and validation.
 
 The history validator also checks optional start-edge support, viewport flight
@@ -627,5 +627,7 @@ Publish in this order: resources, then the manifest, then `index.json`. Chat onl
 
 ### Retention
 
-Keep the version `defaults` names plus the previous one, so a rollback is one index change. The check fails when a pack directory holds more than three versions, with one explicit exception: `new-year-default` may retain exactly `1.2.0`, `1.3.0`, `1.4.0` and `1.5.1` together so adding Snow Circus does not remove recently referenced immutable assets. Other four-version sets and any fifth version still fail. Retire this exception with the old version in a separate retention change after the window permits it. Delete an older version, together with its `index.json` entry, in a separate change, and only once no `index.json` revision from the last 30 days names it.
+Keep the version `defaults` names plus the previous one, so a rollback is one index change. The check fails when a pack directory holds more than three versions; there is no exception. Delete an older version together with its `index.json` entry.
+
+Until DIAL Chat 1.5 is released, an older version may be retired at once, in the same change that publishes its successor or in a retention change of its own (Themes owner decision, 2026-12-07). From that release on, delete it in a separate change, and only once no `index.json` revision from the last 30 days names it. The reviewer checks the date; the checker does not.
 
