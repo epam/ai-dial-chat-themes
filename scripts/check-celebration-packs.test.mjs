@@ -3,7 +3,7 @@
  * placements, composer-outline slots, cat-borrow slots and markers,
  * composer-carry tracks, and copy-track slots, markers, references and
  * poses. Each case copies static/celebrations into a temporary directory,
- * breaks one thing in new-year-default@1.2.0,
+ * breaks one thing in new-year-default@1.4.0,
  * new-year-polar-bears@1.0.0 or halloween-default@1.0.0,
  * re-hashes what it changed and expects the checker to fail with a message.
  *
@@ -27,9 +27,9 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPTS = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(SCRIPTS, '../static/celebrations');
-const PACK = 'new-year-default/1.2.0';
+const PACK = 'new-year-default/1.4.0';
 const CAT_PACK = 'halloween-default/1.0.0';
-const SNOWMAN_PACK = 'new-year-default/1.2.0';
+const SNOWMAN_PACK = 'new-year-default/1.4.0';
 const CARRY_PACK = 'new-year-polar-bears/1.0.0';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const directories = [];
@@ -1516,18 +1516,21 @@ describe('standard New Year Snow Circus release', () => {
   });
 
   for (const [name, edit] of [
-    ['a fifth New Year version', root => mkdirSync(join(root, 'new-year-default/1.6.0'))],
-    ['a different four-version New Year set', root => {
-      rmSync(join(root, 'new-year-default/1.2.0'), { recursive: true });
+    ['a fourth New Year version', root => {
       mkdirSync(join(root, 'new-year-default/1.6.0'));
+      mkdirSync(join(root, 'new-year-default/1.7.0'));
+    }],
+    ['the formerly exempt four-version New Year set', root => {
+      mkdirSync(join(root, 'new-year-default/1.2.0'));
+      mkdirSync(join(root, 'new-year-default/1.3.0'));
     }],
     ['four versions of another pack', root => {
       for (const version of ['1.1.0', '1.2.0', '1.3.0'])
         mkdirSync(join(root, 'halloween-default', version));
     }],
-  ]) it(`still rejects ${name}`, () => {
+  ]) it(`rejects ${name}`, () => {
     const result = check(edit, 'new-year-default/1.5.1');
     assert.equal(result.status, 1, result.output);
-    assert.match(result.output, /holds [45] versions; keep at most 3/);
+    assert.match(result.output, /holds 4 versions; keep at most 3/);
   });
 });
