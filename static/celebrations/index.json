@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-07.1",
+  "revision": "2026-12-10.2",
   "packs": [
     {
       "packId": "new-year-default",
@@ -20,6 +20,16 @@
         "path": "new-year-default/1.5.1/manifest.json",
         "bytes": 15002,
         "sha256": "2a905f52b917bb6ed406b6714b19ea41b5446f4d2ea390231f8cbc254fc064d0"
+      }
+    },
+    {
+      "packId": "new-year-default",
+      "version": "1.6.1",
+      "eventId": "new-year",
+      "manifest": {
+        "path": "new-year-default/1.6.1/manifest.json",
+        "bytes": 17046,
+        "sha256": "ad14cf0e33bb632efc5d975a033617df5a600e1c3be0673ef229747c3bb7cf1e"
       }
     },
     {
@@ -56,7 +66,7 @@
   "defaults": {
     "new-year": {
       "packId": "new-year-default",
-      "version": "1.5.1"
+      "version": "1.6.1"
     },
     "halloween": {
       "packId": "halloween-default",
