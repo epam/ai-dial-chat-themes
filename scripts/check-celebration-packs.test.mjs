@@ -1496,13 +1496,16 @@ describe('Snow Circus button-props publication contract', () => {
 });
 
 
-describe('standard New Year Snow Circus release', () => {
-  it('adds Snow Circus without replacing any 1.4.0 scene, label or asset', () => {
-    const before = readJson(join(SOURCE, 'new-year-default/1.4.0/manifest.json'));
-    const after = readJson(join(SOURCE, 'new-year-default/1.5.1/manifest.json'));
-    const index = readJson(join(SOURCE, 'index.json'));
-    assert.deepEqual(index.defaults['new-year'], { packId: 'new-year-default', version: '1.5.1' });
-    assert.deepEqual(after.scenes.filter(({ id }) => id !== 'snow-circus'), before.scenes);
+describe('standard New Year releases', () => {
+  for (const [fromVersion, toVersion, sceneId] of [
+    ['1.4.0', '1.5.1', 'snow-circus'],
+    ['1.5.1', '1.6.1', 'midnight-clock'],
+  ]) it(`adds ${sceneId} without replacing any ${fromVersion} scene, label or asset`, () => {
+    const from = join(SOURCE, 'new-year-default', fromVersion);
+    const to = join(SOURCE, 'new-year-default', toVersion);
+    const before = readJson(join(from, 'manifest.json'));
+    const after = readJson(join(to, 'manifest.json'));
+    assert.deepEqual(after.scenes.filter(({ id }) => id !== sceneId), before.scenes);
     assert.deepEqual(after.requiredCapabilities, before.requiredCapabilities);
     assert.equal(after.scenes.length, before.scenes.length + 1);
     for (const [language, labels] of Object.entries(before.labels))
@@ -1510,17 +1513,31 @@ describe('standard New Year Snow Circus release', () => {
         assert.equal(after.labels[language][key], value);
     for (const asset of before.assets) {
       assert.deepEqual(after.assets.find(({ assetId }) => assetId === asset.assetId), asset);
-      assert.deepEqual(readFileSync(join(SOURCE, 'new-year-default/1.5.1', asset.file)),
-        readFileSync(join(SOURCE, 'new-year-default/1.4.0', asset.file)));
+      assert.deepEqual(readFileSync(join(to, asset.file)), readFileSync(join(from, asset.file)));
     }
   });
 
+  it('selects the Midnight Clock release by default for New Year', () => {
+    const index = readJson(join(SOURCE, 'index.json'));
+    assert.deepEqual(index.defaults['new-year'], { packId: 'new-year-default', version: '1.6.1' });
+  });
+});
+
+describe('celebration pack retention', () => {
   for (const [name, edit] of [
     ['a fourth New Year version', root => {
-      mkdirSync(join(root, 'new-year-default/1.6.0'));
       mkdirSync(join(root, 'new-year-default/1.7.0'));
     }],
     ['the formerly exempt four-version New Year set', root => {
+      const currentRelease = 'new-year-default/1.6.1';
+      rmSync(join(root, currentRelease), { recursive: true });
+      const indexPath = join(root, 'index.json');
+      const index = readJson(indexPath);
+      index.packs = index.packs.filter(({ manifest }) =>
+        manifest.path !== `${currentRelease}/manifest.json`,
+      );
+      index.defaults['new-year'].version = '1.5.1';
+      writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`);
       mkdirSync(join(root, 'new-year-default/1.2.0'));
       mkdirSync(join(root, 'new-year-default/1.3.0'));
     }],
