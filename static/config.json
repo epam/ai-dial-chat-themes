@@ -83,6 +83,7 @@
         "bg-layer-sunken": "#242A38",
         "bg-layer-base": "#10151E",
         "bg-layer-raised": "#1B212D",
+        "bg-layer-raised-subtle": "#171C26",
         "bg-backdrop": "#070813CC",
 
         "bg-gradient-1": "#1D4ED8",
@@ -346,6 +347,7 @@
         "bg-layer-sunken": "#EEF1F7",
         "bg-layer-base": "#F5F7FA",
         "bg-layer-raised": "#FCFCFC",
+        "bg-layer-raised-subtle": "#FCFCFC",
         "bg-backdrop": "#161B2D4D",
 
         "bg-gradient-1": "#1D4ED8",
