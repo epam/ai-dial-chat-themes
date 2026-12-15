@@ -14,6 +14,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write # version commit, tag, GitHub release
+  packages: write # image push
+  security-events: write # Trivy SARIF upload
+
 jobs:
   release:
     uses: epam/ai-dial-ci/.github/workflows/generic_docker_release.yml@6.0.1
@@ -23,4 +28,5 @@ jobs:
       platforms: "linux/amd64,linux/arm64"
       trivy-severity: "CRITICAL,HIGH,MEDIUM,LOW"
       trivy-severity-for-sarif: "CRITICAL,HIGH,MEDIUM,LOW"
+      dockerhub-enabled: true
     secrets: inherit
