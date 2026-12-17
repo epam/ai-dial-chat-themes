@@ -1,4 +1,4 @@
-FROM nginx/nginx-unprivileged:1.31.9-alpine-otel
+FROM nginx/nginx-unprivileged:1.31.11-alpine-otel
 
 USER 0
 RUN apk upgrade --no-cache \
