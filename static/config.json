@@ -1,8 +1,13 @@
 {
+  "schemaVersion": 1,
+  "revision": "2026-12-22.1",
+  "defaultThemeId": "light",
+  "systemThemeIds": { "light": "light", "dark": "dark" },
   "themes": [
     {
       "displayName": "Dark",
       "id": "dark",
+      "colorScheme": "dark",
       "colors": {
         "bg-layer-0": "#000000",
         "bg-layer-1": "#0C101D",
@@ -269,6 +274,7 @@
     {
       "displayName": "Light",
       "id": "light",
+      "colorScheme": "light",
       "colors": {
         "bg-layer-0": "#FCFCFC",
         "bg-layer-1": "#E0E6F0",

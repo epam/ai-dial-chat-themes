@@ -104,20 +104,26 @@ make run
 ### Add Theme
 
 > [!NOTE]
-> In the [config.json](./static/config.json) file you can find two default themes: light☀️ and dark🌒 (default theme).
+> In the [config.json](./static/config.json) file you can find two default themes: light☀️ (default theme) and dark🌒.
 
 > [!TIP]
 > To declare a new theme, create an object inside the `themes` property and fill all the required fields as shown on the example:
 
 > [!IMPORTANT]
-> **Note**: if you create a list of custom themes, the first theme in the `themes` array will be used as a default one for **new** users. For other users, the theme will be fetched from a local storage.
+> **Note**: DIAL Chat gives a user the theme they chose (stored in the browser's local storage), else the theme named by `defaultThemeId`, else `light`. The order of the `themes` array does not decide it.
 
 ```json
+{
+  "schemaVersion": 1,             // Version of the catalog format
+  "revision": "2026-12-22.1",     // Revision of this catalog; bump it when the catalog changes
+  "defaultThemeId": "light",      // Theme for a user who has never chosen one
+  "systemThemeIds": { "light": "light", "dark": "dark" }, // Themes the System option follows
   // defined themes as an array
   "themes": [
     {
       "displayName": "Light",   // Displayed name in settings modal on UI
       "id": "light",            // Some kebab case id name
+      "colorScheme": "light",   // "light" or "dark": whether the theme paints light or dark surfaces
       "colors": {
         // Semantic colors which commonly used across entire application.
         // See default configuration to check available colors
@@ -126,7 +132,25 @@ make run
     },
     // Other themes
   ],
+  "images": {
+    // See Customize Image URLs
+  }
+}
 ```
+
+The catalog fields are optional. DIAL Chat reads them from version 1.4.7:
+
+| Field                  | Rule                                                                                                                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `schemaVersion`        | `1`. With any other value DIAL Chat ignores every field in this table.                                                                                                                                                               |
+| `revision`             | The revision of this theme catalog: 1–64 characters of `A-Z a-z 0-9 . _ -`, such as the date of the change. Bump it whenever the catalog changes. It is unrelated to the `revision` of [celebration packs](#publish-a-pack-version). |
+| `defaultThemeId`       | The ID of a theme in `themes`: the theme a user who has never chosen one gets.                                                                                                                                                       |
+| `systemThemeIds`       | `{ "light": "<id>", "dark": "<id>" }`, two different themes in `themes`: the pair the **System** option follows.                                                                                                                     |
+| `themes[].colorScheme` | `light` or `dark`: whether the theme paints light or dark surfaces.                                                                                                                                                                  |
+
+Without these fields DIAL Chat defaults to `light`, lets **System** follow the `light` and `dark` themes, and treats a theme as dark only when its ID is `dark` or it is the dark theme of `systemThemeIds`. A custom dark theme therefore needs `"colorScheme": "dark"`, or code blocks, editors and embedded applications stay light under its dark colors. DIAL Chat drops an invalid value with a logged warning and keeps the rest of the file.
+
+For per-theme logos and favicons (`assets`, `branding`), per-theme celebration packs (`celebrationPacks`) and the full rules, see [theme customization](https://github.com/epam/ai-dial-chat/blob/development/docs/theme-customization.md) in the DIAL Chat repository.
 
 ### Customize Image URLs
 
